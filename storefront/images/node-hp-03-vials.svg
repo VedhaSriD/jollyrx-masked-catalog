@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Sterile lyophilized injectable vials illustration">
+  <defs>
+    <radialGradient id="bgGlow3" cx="68%" cy="22%" r="72%">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="58%" stop-color="#EEE5D2"/>
+      <stop offset="100%" stop-color="#E1D4B7"/>
+    </radialGradient>
+    <linearGradient id="amberGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B08B5B" stop-opacity="0.72"/>
+      <stop offset="28%" stop-color="#D9BC91" stop-opacity="0.58"/>
+      <stop offset="68%" stop-color="#8B683E" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#C8A879" stop-opacity="0.75"/>
+    </linearGradient>
+    <linearGradient id="deepOliveCap" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5B6642"/>
+      <stop offset="50%" stop-color="#414B32"/>
+      <stop offset="100%" stop-color="#2F3724"/>
+    </linearGradient>
+    <linearGradient id="lyoCake" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="100%" stop-color="#E4DAC6"/>
+    </linearGradient>
+    <filter id="softSh3" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#393329" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <rect width="400" height="220" fill="url(#bgGlow3)"/>
+  <ellipse cx="200" cy="186" rx="135" ry="19" fill="#393329" opacity="0.1"/>
+  <!-- Left Clear Lyophilized Vial -->
+  <g transform="translate(114,52)" filter="url(#softSh3)">
+    <rect x="13" y="0" width="38" height="13" rx="4" fill="url(#deepOliveCap)"/>
+    <rect x="17" y="13" width="30" height="10" rx="2" fill="#D4CEBE"/>
+    <path d="M17 23 L47 23 L58 38 L58 122 Q58 132 48 132 L16 132 Q6 132 6 122 L6 38 Z" fill="#FAF7F0" fill-opacity="0.68" stroke="#A3A98A" stroke-width="1.3"/>
+    <rect x="10" y="92" width="44" height="36" rx="8" fill="url(#lyoCake)"/>
+    <rect x="13" y="38" width="5.5" height="84" rx="2.7" fill="#FFFFFF" opacity="0.8"/>
+  </g>
+  <!-- Right Amber Sterile Vial (Lyophilized) -->
+  <g transform="translate(198,38)" filter="url(#softSh3)">
+    <rect x="15" y="0" width="42" height="15" rx="4.5" fill="url(#deepOliveCap)"/>
+    <rect x="19" y="15" width="34" height="11" rx="2.5" fill="#C7C2B1"/>
+    <path d="M19 26 L53 26 L65 42 L65 134 Q65 146 53 146 L19 146 Q7 146 7 134 L7 42 Z" fill="url(#amberGlass)" stroke="#755733" stroke-opacity="0.45" stroke-width="1.3"/>
+    <rect x="11" y="102" width="50" height="39" rx="9" fill="url(#lyoCake)" opacity="0.82"/>
+    <rect x="15" y="42" width="6" height="92" rx="3" fill="#FFFFFF" opacity="0.45"/>
+    <rect x="52" y="48" width="3" height="80" rx="1.5" fill="#FAF7F0" opacity="0.32"/>
+  </g>
+  <!-- Minimal sterile precision ring -->
+  <circle cx="90" cy="64" r="22" fill="none" stroke="#606B45" stroke-width="1.2" opacity="0.3"/>
+  <circle cx="312" cy="148" r="18" fill="#606B45" opacity="0.09"/>
+</svg>

@@ -1,0 +1,136 @@
+// Zoho Creator Deluge Function: syncToCommerce(int plantId)
+// App: JollyRx Vault (b.ruthvik070502/jollyrx-vault)
+// Connection: zoho_commerce_conn (Zoho Commerce OAuth — server-side only, zero client secrets)
+// Hard Rule 1: STRICT ALLOWLIST — Real_Plant_Name, Factory_Address, and License_No are NEVER read or transmitted.
+
+void syncToCommerce(int plantId)
+{
+	plant = Plant_Vault[ID == input.plantId];
+	if(plant.count() == 0)
+	{
+		info "Plant record not found for ID: " + input.plantId;
+		return;
+	}
+	// STRICT ALLOWLIST: Only masked catalog fields are read or transmitted
+	nodeId = ifnull(plant.Node_ID,"").trim();
+	molecule = ifnull(plant.Molecule,"").trim();
+	dosageForm = ifnull(plant.Dosage_Form,"").trim();
+	certification = "";
+	if(plant.Certification != null)
+	{
+		certification = plant.Certification.toString(", ").trim();
+	}
+	moqNum = ifnull(plant.MOQ,0);
+	moqUnit = ifnull(plant.MOQ_Unit,"units").trim();
+	moqStr = moqNum.toString();
+	if(moqStr.length() > 3)
+	{
+		moqFormatted = moqStr.subString(0,moqStr.length() - 3) + "," + moqStr.subString(moqStr.length() - 3);
+	}
+	else
+	{
+		moqFormatted = moqStr;
+	}
+	moqDisplay = moqFormatted + " " + moqUnit;
+	prodName = nodeId + " | " + molecule + " " + dosageForm;
+	urlSlug = (nodeId + "-" + molecule + "-" + dosageForm).toLowerCase().replaceAll("[^a-z0-9]+","-");
+	shortDesc = "Node " + nodeId + " | " + dosageForm + " | " + certification + " | MOQ: " + moqDisplay + ". Identity-protected verified B2B contract manufacturing partner. Request Quote for pricing and dossier.";
+	fullDesc = "Partner Node: " + nodeId + " | Molecule: " + molecule + " | Dosage Form: " + dosageForm + " | Regulatory Certification: " + certification + " | Minimum Order Quantity (MOQ): " + moqDisplay + ". Identity-protected verified B2B contract manufacturing partner. Request Quote for pricing, COA, and regulatory dossier.";
+	seoTitle = prodName + " | JollyRx B2B";
+	seoDesc = "Contract manufacturing for " + molecule + " (" + dosageForm + ") via verified " + certification + " partner node " + nodeId + ". MOQ: " + moqDisplay + ". Request Quote on JollyRx.";
+
+	cfList = List();
+	cf1 = Map();
+	cf1.put("api_name","cf_dosage_form");
+	cf1.put("value",dosageForm);
+	cfList.add(cf1);
+	cf2 = Map();
+	cf2.put("api_name","cf_certification");
+	cf2.put("value",certification);
+	cfList.add(cf2);
+	cf3 = Map();
+	cf3.put("api_name","cf_moq");
+	cf3.put("value",moqDisplay);
+	cfList.add(cf3);
+
+	variantMap = Map();
+	variantMap.put("sku",nodeId);
+	variantMap.put("rate",0);
+	variantMap.put("item_type","sales");
+	variantMap.put("custom_fields",cfList);
+
+	hdrs = Map();
+	hdrs.put("X-com-zoho-store-organizationid","60098949201");
+
+	existingId = ifnull(plant.Commerce_Product_ID,"").trim();
+	if(existingId != "")
+	{
+		getResp = invokeurl
+		[
+			url :"https://commerce.zoho.in/store/api/v1/products/" + existingId
+			type :GET
+			headers:hdrs
+			connection:"zoho_commerce_conn"
+		];
+		if(getResp.get("code") == 0 && getResp.get("product") != null)
+		{
+			exVariants = getResp.get("product").get("variants");
+			if(exVariants != null && exVariants.size() > 0)
+			{
+				variantMap.put("variant_id",exVariants.get(0).get("variant_id"));
+			}
+		}
+	}
+
+	variantsList = List();
+	variantsList.add(variantMap);
+
+	payload = Map();
+	payload.put("name",prodName);
+	payload.put("url",urlSlug);
+	payload.put("category_id","4395822000000034361");
+	payload.put("product_type","goods");
+	payload.put("show_in_storefront",true);
+	payload.put("is_returnable",false);
+	payload.put("product_short_description",shortDesc);
+	payload.put("description",fullDesc);
+	payload.put("seo_title",seoTitle);
+	payload.put("seo_description",seoDesc);
+	payload.put("variants",variantsList);
+
+	if(existingId != "")
+	{
+		resp = invokeurl
+		[
+			url :"https://commerce.zoho.in/store/api/v1/products/" + existingId
+			type :PUT
+			parameters:payload.toString()
+			headers:hdrs
+			content-type:"application/json"
+			connection:"zoho_commerce_conn"
+		];
+	}
+	else
+	{
+		resp = invokeurl
+		[
+			url :"https://commerce.zoho.in/store/api/v1/products"
+			type :POST
+			parameters:payload.toString()
+			headers:hdrs
+			content-type:"application/json"
+			connection:"zoho_commerce_conn"
+		];
+	}
+	info resp;
+	if(resp.get("code") == 0 && resp.get("product") != null)
+	{
+		plant.Commerce_Product_ID = resp.get("product").get("product_id").toString();
+		plant.Sync_Status = "Synced";
+		plant.Last_Synced = zoho.currenttime;
+	}
+	else
+	{
+		plant.Sync_Status = "Failed";
+	}
+}

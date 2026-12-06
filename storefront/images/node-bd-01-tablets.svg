@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 220" role="img" aria-label="Pharmaceutical film-coated tablets illustration">
+  <defs>
+    <radialGradient id="bgGlow1" cx="72%" cy="28%" r="65%">
+      <stop offset="0%" stop-color="#FAF7F0"/>
+      <stop offset="55%" stop-color="#EFE7D6"/>
+      <stop offset="100%" stop-color="#E3D7BC"/>
+    </radialGradient>
+    <linearGradient id="tabTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F6F2E9"/>
+      <stop offset="100%" stop-color="#DDD5C5"/>
+    </linearGradient>
+    <linearGradient id="tabSide" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DDD5C5"/>
+      <stop offset="100%" stop-color="#BEB5A3"/>
+    </linearGradient>
+    <linearGradient id="blisterTray" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5E0D5"/>
+      <stop offset="100%" stop-color="#C9C4B4"/>
+    </linearGradient>
+    <filter id="softSh1" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#393329" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="400" height="220" fill="url(#bgGlow1)"/>
+  <!-- Subtle botanical olive shadow arc -->
+  <ellipse cx="315" cy="185" rx="115" ry="38" fill="#606B45" opacity="0.1"/>
+  <ellipse cx="115" cy="45" rx="90" ry="30" fill="#A3A98A" opacity="0.12"/>
+  <!-- Architectural frosted blister tray (background left) -->
+  <g transform="translate(52,38) rotate(-8)" filter="url(#softSh1)">
+    <rect x="0" y="0" width="144" height="96" rx="14" fill="url(#blisterTray)" stroke="#A3A98A" stroke-width="1.2"/>
+    <rect x="6" y="6" width="132" height="84" rx="10" fill="#F5F0E6" opacity="0.55"/>
+    <!-- 6 blister tablet domes -->
+    <g fill="url(#tabTop)" stroke="#CFC7B6" stroke-width="0.9">
+      <rect x="18" y="18" width="28" height="22" rx="11"/>
+      <rect x="58" y="18" width="28" height="22" rx="11"/>
+      <rect x="98" y="18" width="28" height="22" rx="11"/>
+      <rect x="18" y="54" width="28" height="22" rx="11"/>
+      <rect x="58" y="54" width="28" height="22" rx="11"/>
+      <rect x="98" y="54" width="28" height="22" rx="11"/>
+    </g>
+    <!-- Specular highlights on domes -->
+    <g fill="#FFFFFF" opacity="0.7">
+      <ellipse cx="28" cy="24" rx="7" ry="2.6"/>
+      <ellipse cx="68" cy="24" rx="7" ry="2.6"/>
+      <ellipse cx="108" cy="24" rx="7" ry="2.6"/>
+      <ellipse cx="28" cy="60" rx="7" ry="2.6"/>
+      <ellipse cx="68" cy="60" rx="7" ry="2.6"/>
+      <ellipse cx="108" cy="60" rx="7" ry="2.6"/>
+    </g>
+  </g>
+  <!-- Hero foreground film-coated oval tablets (3D depth + score line) -->
+  <g transform="translate(188,92) rotate(-14)" filter="url(#softSh1)">
+    <rect x="0" y="9" width="76" height="36" rx="18" fill="url(#tabSide)"/>
+    <rect x="0" y="0" width="76" height="36" rx="18" fill="url(#tabTop)" stroke="#D5CCB8" stroke-width="1"/>
+    <line x1="38" y1="5" x2="38" y2="31" stroke="#CFC5B2" stroke-width="1.6" stroke-linecap="round"/>
+    <ellipse cx="22" cy="11" rx="11" ry="3.8" fill="#FFFFFF" opacity="0.85"/>
+  </g>
+  <g transform="translate(262,126) rotate(18)" filter="url(#softSh1)">
+    <rect x="0" y="8" width="68" height="33" rx="16.5" fill="url(#tabSide)"/>
+    <rect x="0" y="0" width="68" height="33" rx="16.5" fill="url(#tabTop)" stroke="#D5CCB8" stroke-width="1"/>
+    <line x1="34" y1="5" x2="34" y2="28" stroke="#CFC5B2" stroke-width="1.5" stroke-linecap="round"/>
+    <ellipse cx="20" cy="10" rx="10" ry="3.2" fill="#FFFFFF" opacity="0.82"/>
+  </g>
+  <g transform="translate(132,144) rotate(8)" filter="url(#softSh1)">
+    <rect x="0" y="7" width="60" height="30" rx="15" fill="url(#tabSide)"/>
+    <rect x="0" y="0" width="60" height="30" rx="15" fill="url(#tabTop)" stroke="#D5CCB8" stroke-width="1"/>
+    <line x1="30" y1="5" x2="30" y2="25" stroke="#CFC5B2" stroke-width="1.4" stroke-linecap="round"/>
+    <ellipse cx="18" cy="9" rx="8" ry="2.8" fill="#FFFFFF" opacity="0.8"/>
+  </g>
+  <!-- Olive laboratory precision ring accent -->
+  <circle cx="310" cy="64" r="24" fill="none" stroke="#606B45" stroke-width="1.2" opacity="0.35"/>
+  <circle cx="310" cy="64" r="14" fill="#606B45" opacity="0.1"/>
+</svg>

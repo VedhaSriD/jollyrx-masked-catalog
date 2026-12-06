@@ -1,0 +1,75 @@
+// Zoho Creator Deluge Form Workflows — JollyRx Vault
+// -----------------------------------------------------------------------------
+// 1. Plant_Vault -> Created or Edited -> Validate on form submission
+// -----------------------------------------------------------------------------
+if (!input.Node_ID.matches("^NODE-[A-Z]{2}-[0-9]{2}$"))
+{
+    alert "Invalid Node ID format. Must match NODE-XX-00 (e.g., NODE-BD-01).";
+    cancel submit;
+}
+
+// -----------------------------------------------------------------------------
+// 2. Plant_Vault -> Created or Edited -> Successful form submission
+// -----------------------------------------------------------------------------
+thisapp.syncToCommerce(input.ID);
+
+// -----------------------------------------------------------------------------
+// 3. RFQ_Inquiry -> Created -> Load of the form (Public Embed Masking)
+// -----------------------------------------------------------------------------
+// Hide internal/system fields on public storefront embeds so anonymous buyers
+// never see the Plant_Vault Lookup dropdown or internal workflow status.
+hide Node_ID;
+hide Submitted_On;
+hide Source;
+hide Status;
+if (input.Node_ID_Code != null && input.Node_ID_Code.trim() != "")
+{
+    disable Node_ID_Code;
+}
+
+// -----------------------------------------------------------------------------
+// 4. RFQ_Inquiry -> Created -> Validate on form submission
+// -----------------------------------------------------------------------------
+if (input.Submitted_On == null)
+{
+    input.Submitted_On = zoho.currenttime;
+}
+if (input.Node_ID == null && input.Node_ID_Code != null && input.Node_ID_Code.trim() != "")
+{
+    matchedPlant = Plant_Vault[Node_ID == input.Node_ID_Code.trim()];
+    if (matchedPlant.count() > 0)
+    {
+        input.Node_ID = matchedPlant.ID;
+    }
+    else
+    {
+        alert "Invalid Node ID specified.";
+        cancel submit;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// 5. RFQ_Inquiry -> Created -> Successful form submission (Optional Bonus Alert)
+// -----------------------------------------------------------------------------
+plantNode = ifnull(input.Node_ID_Code, "");
+if (plantNode == "" && input.Node_ID != null)
+{
+    pRec = Plant_Vault[ID == input.Node_ID];
+    if (pRec.count() > 0)
+    {
+        plantNode = pRec.Node_ID;
+    }
+}
+sendmail
+[
+    from :zoho.adminuserid
+    to :zoho.adminuserid
+    subject :"JollyRx New RFQ Received — " + plantNode
+    message :"A new B2B RFQ was submitted from the JollyRx storefront.<br><br>"
+        + "<b>Node ID:</b> " + plantNode + "<br>"
+        + "<b>Buyer Name:</b> " + input.Buyer_Name + "<br>"
+        + "<b>Email:</b> " + input.Email + "<br>"
+        + "<b>Target Quantity:</b> " + input.Target_Quantity + "<br>"
+        + "<b>Source:</b> " + input.Source + "<br>"
+        + "<b>Submitted On:</b> " + input.Submitted_On
+]
